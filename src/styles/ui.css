@@ -1,0 +1,29 @@
+/* Shared UI: buttons, links, section heads. Tokens only. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: var(--btn-h); padding: 0 1.5rem; border: 1px solid transparent; border-radius: var(--radius);
+  font-family: var(--font-body); font-size: 1rem; font-weight: 500; line-height: 1.2; text-decoration: none; text-align: center; white-space: nowrap;
+  cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn .icon { width: 1.25rem; height: 1.25rem; flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+.btn:hover .icon--move, .btn:focus-visible .icon--move { transform: translateX(4px); }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn--primary:hover { background: var(--color-inverse); }
+.btn--primary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.btn--ghost { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+.btn--ghost:hover { border-color: var(--color-text); background: var(--color-shade); }
+.btn--wide { width: 100%; }
+.link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); color: var(--color-primary); font-weight: 500; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.link:hover { text-decoration-thickness: 2px; }
+.link .icon { width: 1.125rem; height: 1.125rem; transition: transform var(--dur-fast) var(--ease-out); }
+.link:hover .icon { transform: translateX(4px); }
+.section { padding-block: var(--section-gap) 0; }
+.section--end, #location, #villas { padding-bottom: var(--section-gap); }
+#progress { padding-bottom: var(--s-5); }
+.section__head { display: grid; gap: var(--s-2); max-width: 46rem; margin-bottom: var(--s-4); }
+.lead { font-size: var(--fs-21); line-height: 1.45; color: var(--color-muted); max-width: 40rem; }
+.muted { color: var(--color-muted); }
+.num { font-family: var(--font-display); font-variant-numeric: lining-nums; font-variation-settings: "SHRP" var(--shrp); }
+@media (max-width: 47.99em) { .btn { min-height: var(--bar-h); } }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }

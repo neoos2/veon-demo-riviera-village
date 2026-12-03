@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Location from "../components/Location.astro";
+import Villas from "../components/Villas.astro";
+import Land from "../components/Land.astro";
+import Life from "../components/Life.astro";
+import Genplan from "../components/Genplan.astro";
+import Progress from "../components/Progress.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { EMAIL, SOCIALS } from "../data/site";
+
+const title = "Riviera Village — містечко біля Дніпра, 20 км від Києва";
+const description = "Готові вілли 136–300 м² і ділянки в лісі або на березі каналу Дніпра в Лебедівці. Будинки від $1,918/м², розтермінування на 2 роки. Тел. +38 044 299 20 46.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Riviera Village",
+  description: "Котеджне містечко в сосновому лісі на березі каналу Дніпра, 20 км від Києва",
+  telephone: "+380442992046",
+  email: EMAIL.text,
+  openingHours: "Mo-Su 09:00-20:00",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Сагайдачного, 50", addressLocality: "с. Лебедівка", addressRegion: "Київська обл., Вишгородський р-н", addressCountry: "UA" },
+  geo: { "@type": "GeoCoordinates", latitude: 50.6828818, longitude: 30.5229667 },
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} data-rec="R-013,SM-R101" />
+  <Header slot="header" />
+  <Hero />
+  <Location />
+  <Villas />
+  <Land />
+  <Life />
+  <Genplan />
+  <Progress />
+  <Contact />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

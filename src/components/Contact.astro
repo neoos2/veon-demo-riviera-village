@@ -1,0 +1,93 @@
+---
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, PHONE_2, EMAIL, HOURS, TELEGRAM, WHATSAPP, ADDRESS, MAP } from "../data/site";
+---
+<section id="contact" class="ct" aria-labelledby="ct-title" data-rec="R-003,R-007">
+  <div class="container ct__in">
+    <div class="ct__main">
+      <h2 id="ct-title">Записатися на перегляд</h2>
+      <ol class="ct__steps">
+        <li>Зателефонуйте або напишіть</li>
+        <li>Узгодимо час</li>
+        <li>Приїжджайте в Лебедівку</li>
+      </ol>
+      <div class="ct__channels">
+        <a class="chan chan--main" href={PHONE_MAIN.href}>
+          <Icon name="phone" />
+          <span class="chan__txt"><span class="chan__label">Зателефонувати</span><span class="chan__val num">{PHONE_MAIN.text}</span></span>
+        </a>
+        <a class="chan" href={TELEGRAM} rel="noopener" target="_blank" data-rec="MA-R002">
+          <Icon name="telegram" />
+          <span class="chan__txt"><span class="chan__label">Написати в Telegram</span></span>
+        </a>
+        <a class="chan" href={WHATSAPP} rel="noopener" target="_blank" data-rec="MA-R002">
+          <Icon name="whatsapp" />
+          <span class="chan__txt"><span class="chan__label">Написати у WhatsApp</span></span>
+        </a>
+      </div>
+      <dl class="ct__info">
+        <div><dt>Графік</dt><dd>{HOURS}</dd></div>
+        <div class="ct__copy">
+          <dt>Головний номер</dt>
+          <dd>
+            <button type="button" class="ct__copybtn" data-copy="+380442992046">Скопіювати номер</button>
+            <span class="ct__copymsg" data-copy-msg role="status"></span>
+          </dd>
+        </div>
+        <div><dt>Також</dt><dd><a href={PHONE_2.href}>{PHONE_2.text}</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href={EMAIL.href}>{EMAIL.text}</a></dd></div>
+        <div><dt>Адреса</dt><dd>{ADDRESS}<br /><a class="ct__map" href={MAP} rel="noopener" target="_blank">Відкрити на карті</a></dd></div>
+      </dl>
+    </div>
+    <figure class="ct__photo">
+      <Pic src="contact" sizes="(min-width: 64em) 560px, 100vw" alt="Вечірня аерозйомка каналу, вогні клубу і басейну" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .ct { background: var(--color-inverse); color: var(--color-on-inverse); padding-block: var(--section-gap); }
+  .ct :focus-visible { outline-color: var(--color-accent); }
+  .ct__in { display: grid; gap: var(--s-5); }
+  .ct__main { display: grid; gap: var(--s-4); align-content: start; }
+  .ct h2 { color: var(--color-on-inverse); }
+  .ct__steps { list-style: none; counter-reset: st; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--color-on-inverse-muted); }
+  .ct__steps li { counter-increment: st; display: flex; align-items: baseline; gap: 0.5rem; }
+  .ct__steps li::before { content: counter(st); font-family: var(--font-display); color: var(--color-accent); font-size: var(--fs-21); }
+  .ct__channels { display: grid; gap: var(--s-2); }
+  .chan { display: flex; align-items: center; gap: var(--s-2); min-height: var(--bar-h); padding: var(--s-2) var(--s-3); border: 1px solid var(--color-border-inverse); border-radius: var(--radius); text-decoration: none; color: var(--color-on-inverse); font-weight: 500; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .chan:hover { border-color: var(--color-accent); background: var(--color-shade); }
+  .chan:active { transform: scale(0.98); }
+  .chan:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .chan :global(.icon) { width: 1.5rem; height: 1.5rem; flex: none; }
+  .chan__txt { display: grid; }
+  .chan__val { font-size: var(--fs-21); line-height: 1.15; white-space: nowrap; }
+  .chan--main { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-inverse); }
+  .chan--main:hover { background: var(--color-on-inverse-muted); border-color: var(--color-on-inverse-muted); }
+  .chan--main:focus-visible { outline-color: var(--color-on-inverse); }
+  .ct__info { display: grid; margin: 0; border-top: 1px solid var(--color-border-inverse); }
+  .ct__info > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-2); padding-block: 0.75rem; border-bottom: 1px solid var(--color-border-inverse); }
+  .ct__info dt { color: var(--color-on-inverse-muted); }
+  .ct__info dd { margin: 0; }
+  .ct__info a { color: var(--color-on-inverse); text-underline-offset: 0.2em; display: inline-flex; align-items: center; min-height: var(--tap); }
+  .ct__info a:hover { color: var(--color-accent); }
+  .ct__info .ct__map { color: var(--color-accent); }
+  .ct__info dd:has(br) { line-height: 1.4; padding-top: 0.6rem; }
+  .ct__copybtn { min-height: var(--tap); padding: 0 0.75rem; border: 1px solid var(--color-border-inverse); border-radius: var(--radius); background: transparent; color: var(--color-on-inverse); cursor: pointer; }
+  .ct__copybtn:hover { border-color: var(--color-accent); }
+  .ct__copybtn:active { transform: scale(0.98); }
+  .ct__copymsg { margin-left: var(--s-1); color: var(--color-accent); }
+  .ct__copy { display: none !important; }
+  :global(.js) .ct__copy { display: grid !important; }
+  .ct__photo { margin: 0; }
+  .ct__photo :global(img) { width: 100%; height: auto; border-radius: var(--radius); }
+  @media (min-width: 64em) {
+    .ct__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: center; }
+    .ct__channels { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .ct__photo :global(img) { aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
+  }
+  @media (max-width: 47.99em) {
+    .ct__info > div { grid-template-columns: none; gap: 0; }
+  }
+</style>

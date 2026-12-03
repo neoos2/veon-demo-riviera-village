@@ -1,0 +1,50 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+const districts = ["Lounge", "Forest", "Wellness", "Villas"];
+---
+<section id="genplan" class="gp section" aria-labelledby="gp-title">
+  <div class="container gp__head">
+    <h2 id="gp-title">Генплан Riviera Village</h2>
+    <p class="lead">Містечко тягнеться смугою між лісом і каналом. Генплан 2019 року розробили з австрійським архітектором Гернотом Ляйтнером (бюро Masterconcept).</p>
+  </div>
+  <div class="gp__band" tabindex="0" role="region" aria-label="Генплан, гортається горизонтально">
+    <Pic src="genplan" sizes="(min-width: 90em) 1440px, 1300px" alt="2D генплан містечка: смуга забудови вздовж каналу між лісом і Київським морем" class="gp__pic" />
+  </div>
+  <div class="container gp__foot">
+    <p class="gp__hint muted">Гортайте генплан</p>
+    <div class="gp__cols">
+      <div>
+        <h3>Чотири райони</h3>
+        <ul class="gp__districts">{districts.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div class="gp__links">
+        <FutureLink>Інтерактивний генплан</FutureLink>
+        <FutureLink>Про містечко</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gp__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .gp__head .lead { max-width: 44rem; }
+  .gp__band { overflow-x: auto; overscroll-behavior-x: contain; background: var(--color-surface); scrollbar-width: thin; }
+  .gp__band:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+  .gp__band :global(.gp__pic) { display: block; width: 1300px; max-width: none; }
+  .gp__band :global(img) { width: 100%; max-width: none; height: auto; }
+  .gp__foot { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+  .gp__hint { font-size: var(--fs-15); }
+  .gp__cols { display: grid; gap: var(--s-4); }
+  .gp__cols h3 { font-size: var(--fs-21); margin-bottom: var(--s-1); }
+  .gp__districts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+  .gp__districts li { font-family: var(--font-display); font-variation-settings: "SHRP" var(--shrp); font-size: var(--fs-26); padding-top: var(--s-1); border-top: var(--line) solid var(--color-accent); }
+  .gp__links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-content: start; }
+  @media (min-width: 90em) {
+    .gp__band :global(.gp__pic) { width: 100%; }
+    .gp__hint { display: none; }
+  }
+  @media (min-width: 64em) {
+    .gp__cols { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gutter); }
+  }
+</style>

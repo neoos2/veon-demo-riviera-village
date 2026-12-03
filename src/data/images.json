@@ -1,0 +1,464 @@
+{
+  "hero": {
+    "width": 1280,
+    "height": 533,
+    "files": [
+      {
+        "w": 640,
+        "name": "hero-640.webp"
+      },
+      {
+        "w": 960,
+        "name": "hero-960.webp"
+      },
+      {
+        "w": 1280,
+        "name": "hero-1280.webp"
+      }
+    ]
+  },
+  "hero-m": {
+    "width": 560,
+    "height": 719,
+    "files": [
+      {
+        "w": 390,
+        "name": "hero-m-390.webp"
+      },
+      {
+        "w": 560,
+        "name": "hero-m-560.webp"
+      }
+    ]
+  },
+  "map": {
+    "width": 1000,
+    "height": 752,
+    "files": [
+      {
+        "w": 500,
+        "name": "map-500.webp"
+      },
+      {
+        "w": 800,
+        "name": "map-800.webp"
+      },
+      {
+        "w": 1000,
+        "name": "map-1000.webp"
+      }
+    ]
+  },
+  "map-m": {
+    "width": 744,
+    "height": 752,
+    "files": [
+      {
+        "w": 390,
+        "name": "map-m-390.webp"
+      },
+      {
+        "w": 744,
+        "name": "map-m-744.webp"
+      }
+    ]
+  },
+  "land-forest": {
+    "width": 1280,
+    "height": 853,
+    "files": [
+      {
+        "w": 480,
+        "name": "land-forest-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "land-forest-800.webp"
+      },
+      {
+        "w": 1100,
+        "name": "land-forest-1100.webp"
+      }
+    ]
+  },
+  "land-water": {
+    "width": 1280,
+    "height": 959,
+    "files": [
+      {
+        "w": 480,
+        "name": "land-water-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "land-water-800.webp"
+      },
+      {
+        "w": 1280,
+        "name": "land-water-1280.webp"
+      }
+    ]
+  },
+  "life-club": {
+    "width": 1280,
+    "height": 853,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-club-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-club-800.webp"
+      },
+      {
+        "w": 1280,
+        "name": "life-club-1280.webp"
+      }
+    ]
+  },
+  "life-marina": {
+    "width": 1440,
+    "height": 600,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-marina-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-marina-800.webp"
+      },
+      {
+        "w": 1440,
+        "name": "life-marina-1440.webp"
+      }
+    ]
+  },
+  "life-kids": {
+    "width": 1400,
+    "height": 660,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-kids-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-kids-800.webp"
+      },
+      {
+        "w": 1400,
+        "name": "life-kids-1400.webp"
+      }
+    ]
+  },
+  "life-sport": {
+    "width": 1440,
+    "height": 600,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-sport-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-sport-800.webp"
+      },
+      {
+        "w": 1440,
+        "name": "life-sport-1440.webp"
+      }
+    ]
+  },
+  "life-service": {
+    "width": 1440,
+    "height": 600,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-service-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-service-800.webp"
+      },
+      {
+        "w": 1440,
+        "name": "life-service-1440.webp"
+      }
+    ]
+  },
+  "life-events": {
+    "width": 1280,
+    "height": 851,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-events-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-events-800.webp"
+      },
+      {
+        "w": 1280,
+        "name": "life-events-1280.webp"
+      }
+    ]
+  },
+  "life-botanica": {
+    "width": 1440,
+    "height": 600,
+    "files": [
+      {
+        "w": 480,
+        "name": "life-botanica-480.webp"
+      },
+      {
+        "w": 800,
+        "name": "life-botanica-800.webp"
+      },
+      {
+        "w": 1440,
+        "name": "life-botanica-1440.webp"
+      }
+    ]
+  },
+  "genplan": {
+    "width": 3000,
+    "height": 665,
+    "files": [
+      {
+        "w": 1300,
+        "name": "genplan-1300.webp"
+      },
+      {
+        "w": 2000,
+        "name": "genplan-2000.webp"
+      },
+      {
+        "w": 3000,
+        "name": "genplan-3000.webp"
+      }
+    ]
+  },
+  "progress-forest": {
+    "width": 563,
+    "height": 894,
+    "files": [
+      {
+        "w": 360,
+        "name": "progress-forest-360.webp"
+      },
+      {
+        "w": 563,
+        "name": "progress-forest-563.webp"
+      }
+    ]
+  },
+  "progress-zen": {
+    "width": 563,
+    "height": 894,
+    "files": [
+      {
+        "w": 360,
+        "name": "progress-zen-360.webp"
+      },
+      {
+        "w": 563,
+        "name": "progress-zen-563.webp"
+      }
+    ]
+  },
+  "contact": {
+    "width": 2270,
+    "height": 1276,
+    "files": [
+      {
+        "w": 640,
+        "name": "contact-640.webp"
+      },
+      {
+        "w": 1000,
+        "name": "contact-1000.webp"
+      },
+      {
+        "w": 1600,
+        "name": "contact-1600.webp"
+      }
+    ]
+  },
+  "villa-pine": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-pine-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-pine-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-pine-1000.webp"
+      }
+    ]
+  },
+  "villa-timber": {
+    "width": 1080,
+    "height": 1080,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-timber-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-timber-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-timber-1000.webp"
+      }
+    ]
+  },
+  "villa-oliva": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-oliva-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-oliva-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-oliva-1000.webp"
+      }
+    ]
+  },
+  "villa-aura": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-aura-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-aura-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-aura-1000.webp"
+      }
+    ]
+  },
+  "villa-zen": {
+    "width": 750,
+    "height": 1000,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-zen-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-zen-700.webp"
+      }
+    ]
+  },
+  "villa-harmony": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-harmony-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-harmony-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-harmony-1000.webp"
+      }
+    ]
+  },
+  "villa-verde": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-verde-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-verde-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-verde-1000.webp"
+      }
+    ]
+  },
+  "villa-forest": {
+    "width": 750,
+    "height": 1000,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-forest-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-forest-700.webp"
+      }
+    ]
+  },
+  "villa-white": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-white-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-white-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-white-1000.webp"
+      }
+    ]
+  },
+  "villa-riva": {
+    "width": 1200,
+    "height": 1200,
+    "files": [
+      {
+        "w": 400,
+        "name": "villa-riva-400.webp"
+      },
+      {
+        "w": 700,
+        "name": "villa-riva-700.webp"
+      },
+      {
+        "w": 1000,
+        "name": "villa-riva-1000.webp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+---
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+---
+<section id="land" class="land section" aria-labelledby="land-title">
+  <div class="container">
+    <div class="land__head">
+      <h2 id="land-title">Ділянки в лісі або на березі каналу</h2>
+      <p class="lead">Ділянка під власний проєкт або під будинок за проєктом Riviera. Уся забудова погоджується з єдиною архітектурною концепцією містечка.</p>
+    </div>
+    <div class="land__grid">
+      <figure class="land__item land__item--forest">
+        <Pic src="land-forest" sizes="(min-width: 64em) 740px, 100vw" alt="Будинок з цегли й темного дерева між соснами" />
+        <figcaption>
+          <h3>У сосновому лісі</h3>
+          <p class="muted">Ділянки серед сосен: у містечку 100 га лісопаркових зон.</p>
+        </figcaption>
+      </figure>
+      <figure class="land__item land__item--water">
+        <Pic src="land-water" sizes="(min-width: 64em) 520px, 100vw" alt="Аерофото будинків з газонами на березі каналу" />
+        <figcaption>
+          <h3>На першій лінії каналу</h3>
+          <p class="muted">Ділянки з виходом до каналу Дніпра.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="land__cta">
+      <p>Ціну й вільні ділянки на генплані назве відділ продажу.</p>
+      <a class="btn btn--primary" href="#contact" data-rec="R-007">Записатися на перегляд <Icon name="arrow" class="icon--move" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .land__head { display: grid; gap: var(--s-2); max-width: 46rem; margin-bottom: var(--s-4); }
+  .land__grid { display: grid; gap: var(--s-4); }
+  .land__item { margin: 0; display: grid; gap: var(--s-2); align-content: start; }
+  .land__item :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
+  .land__item figcaption { display: grid; gap: 0.25rem; }
+  .land__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--color-border); }
+  .land__cta p { font-size: var(--fs-21); max-width: 32rem; }
+  @media (min-width: 64em) {
+    .land__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: end; }
+    .land__item--water { padding-bottom: var(--s-6); }
+    .land__item--water :global(img) { aspect-ratio: 4 / 3; }
+  }
+</style>

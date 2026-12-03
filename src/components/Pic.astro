@@ -1,0 +1,31 @@
+---
+// Client photo as WebP with srcset. Paths are relative (public/img): the demo is served from a sub-path.
+import images from "../data/images.json";
+type Key = keyof typeof images;
+interface Props {
+  src: Key;
+  alt: string;
+  sizes: string;
+  mobile?: Key;          // a different crop for narrow screens (art direction)
+  mobileMedia?: string;
+  eager?: boolean;       // LCP image: eager + fetchpriority high
+  class?: string;
+}
+const { src, alt, sizes, mobile, mobileMedia = "(max-width: 47.99em)", eager = false, class: cls } = Astro.props;
+const set = (k: Key) => images[k].files.map((f) => `img/${f.name} ${f.w}w`).join(", ");
+const main = images[src];
+const fallback = main.files[Math.min(1, main.files.length - 1)];
+---
+<picture class={cls} data-rec="R-014,SE-R004">
+  {mobile && <source media={mobileMedia} srcset={set(mobile)} sizes="100vw" width={images[mobile].width} height={images[mobile].height} type="image/webp" />}
+  <source srcset={set(src)} sizes={sizes} type="image/webp" />
+  <img
+    src={`img/${fallback.name}`}
+    alt={alt}
+    width={main.width}
+    height={main.height}
+    loading={eager ? "eager" : "lazy"}
+    decoding={eager ? "sync" : "async"}
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</picture>

@@ -1,0 +1,45 @@
+---
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import { MAP, ADDRESS } from "../data/site";
+---
+<section id="location" class="loc section" aria-labelledby="loc-title">
+  <div class="container loc__grid">
+    <div class="loc__text">
+      <h2 id="loc-title">Дорога додому: 20 км від Києва</h2>
+      <p class="lead">Лебедівка Вишгородського району. Містечко стоїть між сосновим лісом, каналом Дніпра й озером, біля Київського моря.</p>
+      <ol class="loc__scale" data-reveal>
+        <li><span class="loc__v num">20 км</span><span class="loc__l">до Києва автомобілем</span></li>
+        <li><span class="loc__v num">7 км</span><span class="loc__l">дороги додому з видом на Київське море</span></li>
+        <li><span class="loc__v num">7,3 км</span><span class="loc__l">берегової лінії каналу</span></li>
+      </ol>
+      <p class="loc__note muted">Через канал веде власний міст — за словами компанії, перший в Україні приватний міст.</p>
+      <p class="loc__addr">{ADDRESS}<br /><a class="link" href={MAP} rel="noopener" target="_blank">Відкрити на карті <Icon name="arrow" /></a></p>
+    </div>
+    <figure class="loc__map">
+      <Pic src="map" mobile="map-m" sizes="(min-width: 64em) 720px, 100vw" alt="Схема дороги з центру Києва до Лебедівки вздовж Київського моря" />
+      <figcaption class="muted">Схема з матеріалів Riviera Village</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .loc__grid { display: grid; gap: var(--s-4); }
+  .loc__text { display: grid; gap: var(--s-3); align-content: start; }
+  .loc__scale { list-style: none; position: relative; display: grid; gap: var(--s-3); padding-left: var(--s-4); margin-block: var(--s-2); }
+  .loc__scale::before { content: ""; position: absolute; left: 6px; top: 0.4em; bottom: 0.4em; width: var(--line); background: var(--color-accent); transform-origin: top; }
+  :global(.reveal-on) .loc__scale:not(.is-visible)::before { transform: scaleY(0); }
+  .loc__scale::before { transition: transform var(--dur-draw) var(--ease-out); }
+  .loc__scale li { position: relative; display: grid; gap: 0.125rem; }
+  .loc__scale li::before { content: ""; position: absolute; left: calc(-1 * var(--s-4) + 1px); top: 0.6em; width: 12px; height: var(--line); background: var(--color-accent); }
+  .loc__v { font-size: var(--fs-measure); font-weight: 300; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .loc__l { color: var(--color-muted); }
+  .loc__note { max-width: 34rem; font-size: var(--fs-15); }
+  .loc__addr { font-weight: 500; }
+  .loc__map { margin: 0; display: grid; gap: var(--s-1); }
+  .loc__map :global(img) { width: 100%; height: auto; border-radius: var(--radius); }
+  .loc__map figcaption { font-size: var(--fs-14); }
+  @media (min-width: 64em) {
+    .loc__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: end; }
+  }
+</style>

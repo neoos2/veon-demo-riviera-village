@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, TELEGRAM, WHATSAPP } from "../data/site";
+---
+<div class="mbar" data-bar data-rec="R-009">
+  <a class="mbar__call" href={PHONE_MAIN.href}><Icon name="phone" /> Зателефонувати</a>
+  <details class="mbar__msg">
+    <summary>Написати</summary>
+    <div class="mbar__pop">
+      <a href={TELEGRAM} rel="noopener" target="_blank"><Icon name="telegram" /> Telegram</a>
+      <a href={WHATSAPP} rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp</a>
+    </div>
+  </details>
+</div>
+
+<style>
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: var(--bar-h); padding-bottom: env(safe-area-inset-bottom); background: var(--color-inverse); color: var(--color-on-inverse); transition: transform 240ms var(--ease-out); }
+  :global(.js) .mbar:not(.is-on) { transform: translateY(110%); }
+  :global(.menu-open) .mbar { transform: translateY(110%); }
+  .mbar a, .mbar summary { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: var(--bar-h); color: var(--color-on-inverse); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .mbar :global(.icon) { width: 1.25rem; height: 1.25rem; }
+  .mbar__call { background: var(--color-accent); color: var(--color-inverse) !important; }
+  .mbar__call:active, .mbar summary:active { transform: scale(0.98); }
+  .mbar a:focus-visible, .mbar summary:focus-visible { outline: 2px solid var(--color-on-inverse); outline-offset: -4px; }
+  .mbar summary { list-style: none; }
+  .mbar summary::-webkit-details-marker { display: none; }
+  .mbar__msg { position: relative; }
+  .mbar__pop { position: absolute; right: 0; bottom: 100%; left: 0; display: grid; background: var(--color-inverse); border-top: 1px solid var(--color-border-inverse); }
+  .mbar__pop a { border-bottom: 1px solid var(--color-border-inverse); }
+  .mbar__pop a:hover { color: var(--color-accent); }
+  @media (min-width: 64em) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>

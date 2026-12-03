@@ -1,0 +1,109 @@
+---
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import { PHONE_MAIN, HOURS } from "../data/site";
+const H1 = "Заселене котеджне містечко в сосновому лісі на березі каналу Дніпра — 20 км від Києва";
+---
+<section id="hero" class="hero" data-rec="R-001,R-002,R-010,R-015,GA-R001,MA-R001" aria-labelledby="hero-title">
+  <div class="hero__grid container">
+    <div class="hero__text">
+      <h1 id="hero-title" data-rec="R-013">{H1}</h1>
+      <p class="hero__sub">Готові вілли від 136 до 300 м² і ділянки в лісі або на першій лінії каналу в Лебедівці.</p>
+    </div>
+    <div class="hero__act">
+      <a class="btn btn--primary hero__cta" href="#contact" data-rec="R-007">Записатися на перегляд <Icon name="arrow" class="icon--move" /></a>
+      <p class="hero__phone" data-rec="R-003">
+        <a href={PHONE_MAIN.href}>{PHONE_MAIN.text}</a>
+        <span>відділ продажу, {HOURS}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="hero__plate container">
+    <div class="hero__media">
+      <Pic src="hero" mobile="hero-m" eager sizes="(min-width: 80em) 1280px, 100vw" alt="Аерофото містечка: канал Дніпра між сосновим лісом, міст і Київське море на горизонті" class="hero__pic" />
+      <span class="hero__vline" aria-hidden="true"></span>
+    </div>
+    <div class="hero__measure">
+      <ul class="hero__dims">
+        <li><span class="num">200+</span> га території</li>
+        <li><span class="num">100</span> га лісу</li>
+        <li><span class="num">7,3</span> км берега каналу</li>
+      </ul>
+      <div class="ruler">
+        <span class="ruler__end">Київ</span>
+        <span class="ruler__track" aria-hidden="true"><span class="ruler__line"></span></span>
+        <span class="ruler__mid num">20 км</span>
+        <span class="ruler__track" aria-hidden="true"><span class="ruler__line ruler__line--2"></span></span>
+        <span class="ruler__end">Лебедівка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: calc(64px + var(--s-4)); padding-bottom: var(--s-5); }
+  .hero__grid { display: grid; gap: var(--s-3); }
+  .hero h1 { max-width: 22ch; text-wrap: balance; }
+  .hero__sub { font-size: var(--fs-21); line-height: 1.45; color: var(--color-muted); max-width: 34rem; }
+  .hero__act { display: grid; gap: var(--s-2); align-content: start; }
+  .hero__cta { width: 100%; }
+  .hero__phone { display: grid; gap: 0.125rem; }
+  .hero__phone a { font-family: var(--font-display); font-size: var(--fs-26); font-variant-numeric: lining-nums; font-variation-settings: "SHRP" var(--shrp); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; width: fit-content; }
+  .hero__phone a:hover { color: var(--color-primary); }
+  .hero__phone span { color: var(--color-muted); font-size: var(--fs-15); }
+
+  .hero__plate { margin-top: var(--s-4); display: grid; gap: var(--s-2); }
+  .hero__media { position: relative; }
+  .hero__media :global(.hero__pic) { display: block; }
+  .hero__media :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: var(--color-surface); }
+  .hero__vline { display: none; }
+
+  .hero__measure { display: grid; gap: var(--s-2); }
+  .hero__dims { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  .hero__dims li { display: grid; font-size: var(--fs-15); color: var(--color-muted); line-height: 1.3; }
+  .hero__dims .num { font-size: 2rem; font-weight: 300; line-height: 1.05; color: var(--color-text); font-variant-numeric: lining-nums tabular-nums; }
+
+  .ruler { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); font-size: var(--fs-15); }
+  .ruler__end { font-weight: 500; }
+  .ruler__mid { font-size: var(--fs-21); }
+  .ruler__track { position: relative; height: 12px; }
+  .ruler__track::before, .ruler__track::after { content: ""; position: absolute; top: 0; width: var(--line); height: 12px; background: var(--color-accent); }
+  .ruler__track::before { left: 0; }
+  .ruler__track::after { right: 0; }
+  .ruler__line { position: absolute; left: 0; right: 0; top: 5px; height: var(--line); background: var(--color-accent); transform-origin: left center; animation: draw-x var(--dur-draw) var(--ease-out) 150ms both; }
+  .ruler__line--2 { animation-delay: 550ms; }
+
+  @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  /* 390: vertical photo along the canal, vertical measure line on its left */
+  @media (max-width: 47.99em) {
+    .hero h1 { font-size: clamp(1.875rem, 1.2rem + 3.2vw, 2.125rem); line-height: 1.08; }
+    .hero__sub { font-size: var(--fs-17); margin-top: var(--s-2); }
+    .hero__media { padding-left: var(--s-3); }
+    .hero__vline { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: var(--line); background: var(--color-accent); transform-origin: top; animation: draw-y 600ms var(--ease-out) 150ms both; }
+    .hero__media :global(img) { aspect-ratio: 560 / 719; object-fit: cover; max-height: 64svh; }
+  }
+  /* tablet and up: the hero is one screen; the panoramic plate takes the height that is left */
+  @media (min-width: 48em) {
+    .hero { display: flex; flex-direction: column; height: 100svh; min-height: 40rem; max-height: 67.5rem; padding-bottom: var(--s-3); }
+    .hero__grid { flex: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); row-gap: var(--s-3); align-items: end; }
+    .hero__text { display: contents; }
+    .hero h1 { grid-column: 1 / -1; font-size: min(var(--fs-h1), 7.2svh); max-width: 24ch; }
+    .hero__sub { grid-column: 1; }
+    .hero__act { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s-1) var(--s-3); }
+    .hero__cta { width: auto; }
+    .hero__phone { justify-items: start; }
+    .hero__plate { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: var(--s-4); }
+    .hero__media { flex: 1 1 auto; min-height: 12rem; }
+    .hero__media :global(.hero__pic), .hero__media :global(img) { height: 100%; }
+    .hero__media :global(img) { object-fit: cover; object-position: 50% 40%; }
+    .hero__measure { flex: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: end; }
+    .hero__dims li { display: block; }
+    .hero__dims .num { font-size: clamp(2rem, 1.2rem + 1.8vw, 3rem); margin-right: 0.35rem; }
+  }
+  @media (min-width: 64em) {
+    .hero { padding-top: calc(var(--header-full) + var(--s-4)); }
+  }
+</style>

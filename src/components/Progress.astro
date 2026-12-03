@@ -1,0 +1,90 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+const steps = [
+  { y: "2009", t: "Старт будівництва на 15 га, перші 50 будинків" },
+  { y: "2019", t: "Новий генплан: райони Lounge, Forest, Wellness, Villas" },
+  { y: "2024", t: "На початок року збудовано понад 200 будинків; понад 100 сімей живуть тут постійно" },
+  { y: "2026", t: "Липень: останній запис ходу будівництва, Villa Forest" },
+];
+---
+<section id="progress" class="pr section" aria-labelledby="pr-title">
+  <div class="container">
+    <div class="pr__head">
+      <h2 id="pr-title">Містечко вже живе</h2>
+      <p class="lead">Будують з 2009 року. Хід будівництва компанія публікує на сайті з датами.</p>
+    </div>
+    <ol class="tl" data-reveal>
+      {steps.map((s) => (
+        <li class="tl__step">
+          <span class="tl__y num">{s.y}</span>
+          <p>{s.t}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="pr__build">
+      <div class="pr__build-head">
+        <h3>Хід будівництва</h3>
+        <p class="muted">Останній запис — Villa Forest, липень 2026. Раніше — Villa Zen і Villa Spirit (2024–2025).</p>
+        <div class="pr__media">
+          <p>Про Riviera говорять експерти ринку: Fedoriv Vlog, «Нерухомість без цензури», «Шукаю житло».</p>
+          <div class="pr__links">
+            <FutureLink>Хід будівництва</FutureLink>
+            <FutureLink>Медіа</FutureLink>
+            <FutureLink>Новини та акції</FutureLink>
+          </div>
+        </div>
+      </div>
+      <ul class="pr__cards">
+        <li>
+          <figure>
+            <Pic src="progress-forest" sizes="(min-width: 64em) 380px, 80vw" alt="Villa Forest серед сосен" />
+            <figcaption><strong>Villa Forest</strong><span class="muted">останній запис, липень 2026</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <Pic src="progress-zen" sizes="(min-width: 64em) 380px, 80vw" alt="Villa Zen під час будівництва" />
+            <figcaption><strong>Villa Zen</strong><span class="muted">записи 2024–2025</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .pr__head { display: grid; gap: var(--s-2); max-width: 46rem; margin-bottom: var(--s-4); }
+  .tl { list-style: none; position: relative; display: grid; gap: var(--s-3); padding-left: var(--s-4); }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 0.5rem; bottom: 0.5rem; width: var(--line); background: var(--color-accent); transform-origin: top; transition: transform var(--dur-draw) var(--ease-out); }
+  :global(.reveal-on) .tl:not(.is-visible)::before { transform: scaleY(0); }
+  .tl__step { position: relative; display: grid; gap: 0.25rem; align-content: start; }
+  .tl__step::before { content: ""; position: absolute; left: calc(-1 * var(--s-4) + 1px); top: 0.55rem; width: 12px; height: 12px; border: var(--line) solid var(--color-accent); background: var(--color-bg); border-radius: 50%; }
+  .tl__y { font-size: var(--fs-33); font-weight: 300; line-height: 1; }
+  .tl__step p { max-width: 22rem; }
+
+  .pr__build { margin-top: var(--s-5); }
+  .pr__build-head { display: grid; gap: var(--s-1); margin-bottom: var(--s-3); max-width: 24rem; }
+  .pr__cards { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  .pr__cards figure { margin: 0; display: grid; gap: var(--s-1); }
+  .pr__cards :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
+  .pr__cards figcaption { display: grid; font-size: var(--fs-15); }
+  .pr__media { display: grid; gap: var(--s-2); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--color-border); }
+  .pr__media p { font-size: var(--fs-17); max-width: 44rem; }
+  .pr__links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+
+  @media (max-width: 47.99em) {
+    .pr__cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s-1); }
+    .pr__cards li { scroll-snap-align: start; }
+  }
+  /* desktop: horizontal time line 2009 → 2026 */
+  @media (min-width: 64em) {
+    .tl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); padding-left: 0; padding-top: var(--s-4); }
+    .tl::before { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: var(--line); transform-origin: left; }
+    :global(.reveal-on) .tl:not(.is-visible)::before { transform: scaleX(0); }
+    .tl__step::before { left: 0; top: calc(-1 * var(--s-4)); }
+    .pr__build { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gutter); align-items: start; }
+  }
+</style>

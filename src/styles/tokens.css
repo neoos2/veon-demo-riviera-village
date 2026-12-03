@@ -1,0 +1,73 @@
+/* Hallmark · shape: one-page catalogue · genre: modern-minimal · theme: custom · job: buy+visit · idea: "Мірна лінія вздовж каналу: містечко показане в справжньому масштабі" · vibe: "точно, спокійно, вода і сосна, масштаб" · paper: #D7D8D6 · accent: #638FC6 (дія #1E4A78) · display: Geologica · body: Fixel Text · hero: H1 на полі над панорамною пластиною аерофото каналу з мірною лінією Київ — 20 км · nav: відкриті 6 якорів + номер + CTA, стискається · footer: світлий, три колонки · imagery: client photos · signature: вілли в масштабі площі + мірна лінія · axes: mid/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, частина фото вілл — візуалізації клієнта; вони підписані «Візуалізація», а реальні кадри стоять у land, life і contact */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts; §8.8). One token system for the whole site. */
+:root {
+  /* colour roles (§8.8) */
+  --color-bg: #d7d8d6;
+  --color-surface: #f1f2ef;
+  --color-text: #111a16;
+  --color-muted: #4a544f;
+  --color-primary: #1e4a78;
+  --color-on-primary: #fafbf9;
+  --color-accent: #638fc6;
+  --color-accent-ink: #111a16;
+  --color-inverse: #0e2135;
+  --color-on-inverse: #fafbf9;
+  --color-on-inverse-muted: #d7d8d6;
+  --color-border: rgb(17 26 22 / 16%);
+  --color-border-strong: rgb(17 26 22 / 40%);
+  --color-border-inverse: rgb(215 216 214 / 24%);
+  --color-shade: rgb(14 33 53 / 6%);
+
+  /* type (§Типографіка) */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-15: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --fs-17: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+  --fs-21: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem);
+  --fs-26: clamp(1.375rem, 1.29rem + 0.38vw, 1.625rem);
+  --fs-33: clamp(1.625rem, 1.47rem + 0.66vw, 2.0625rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  --fs-h1: clamp(2.0625rem, 1.25rem + 3.6vw, 4.5rem);
+  --fs-measure: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
+  --shrp: 60;
+
+  /* space: multiples of 8 (§Сітка і ритм) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --s-7: 10.5rem;
+  --section-gap: clamp(4rem, 2rem + 6vw, 8.5rem);
+  --space: clamp(1.25rem, 0.5rem + 3.2vw, 4rem);
+  --gutter: 1.5rem;
+  --container: 1280px;
+  --radius: 2px;
+  --line: 2px;
+  --tap: 44px;
+  --btn-h: 3.25rem;
+  --header-full: 80px;
+  --header-h: 80px;
+  --bar-h: 56px;
+
+  /* motion (§Рух) */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-filter: 240ms;
+  --dur-wipe: 450ms;
+  --dur-draw: 800ms;
+}
+
+/* Self-hosted fonts (public/fonts, OFL). Relative URLs: the demo is served from a sub-path. */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geologica-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geologica-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fixel Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/fixel-text-400.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/fixel-text-500.woff2") format("woff2"); }
+/* metric fallbacks: keep line breaks close while the fonts load (CLS) */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; }
+@font-face { font-family: "Fixel Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 100%; ascent-override: 96%; descent-override: 26%; }

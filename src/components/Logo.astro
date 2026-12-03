@@ -1,0 +1,15 @@
+---
+// Client logo (riviera-logo / footer-logo.svg from the client's site): RIVIERA / mirrored VILLAGE. Inline, colour from currentColor.
+import fs from "node:fs";
+import path from "node:path";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const raw = fs.readFileSync(path.resolve("src/assets/logo.svg"), "utf8")
+  .replace(/fill="black"/g, 'fill="currentColor"')
+  .replace(/<svg /, '<svg aria-hidden="true" focusable="false" ');
+---
+<span class:list={["logo", cls]} set:html={raw} />
+<style>
+  .logo { display: block; color: var(--color-text); }
+  .logo :global(svg) { width: 100%; height: auto; }
+</style>

@@ -1,0 +1,104 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { NAV, PHONE_MAIN, HOURS, TELEGRAM, WHATSAPP } from "../data/site";
+---
+<header class="header" data-header data-rec="R-011">
+  <div class="header__in container">
+    <a class="header__logo" href="#top" aria-label="Riviera Village — на початок сторінки"><Logo /></a>
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header__act">
+      <a class="header__phone" href={PHONE_MAIN.href} data-rec="R-003">
+        <Icon name="phone" class="header__phone-ic" />
+        <span class="header__phone-num">{PHONE_MAIN.text}</span>
+        <span class="visually-hidden">Зателефонувати, {HOURS}</span>
+      </a>
+      <a class="btn btn--primary header__cta" href="#contact" data-rec="R-007">Записатися на перегляд</a>
+      <button class="header__burger" type="button" aria-expanded="false" aria-controls="mnav" data-burger>
+        <Icon name="menu" class="ic-open" /><Icon name="close" class="ic-close" />
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="header__progress" aria-hidden="true"></div>
+  <div class="mnav" id="mnav" data-mnav hidden>
+    <nav aria-label="Меню">
+      <ul class="mnav__list">
+        {NAV.map((n) => <li><a href={n.href} data-mnav-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mnav__contacts">
+      <a class="btn btn--primary btn--wide" href="#contact" data-mnav-link>Записатися на перегляд</a>
+      <a class="mnav__phone" href={PHONE_MAIN.href}>{PHONE_MAIN.text}</a>
+      <p class="mnav__hours">{HOURS}</p>
+      <div class="mnav__msg">
+        <a href={TELEGRAM} rel="noopener"><Icon name="telegram" /> Telegram</a>
+        <a href={WHATSAPP} rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .header__in { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .header__logo { display: block; width: 7.5rem; flex: none; text-decoration: none; transform-origin: left center; transition: transform var(--dur-fast) var(--ease-out); }
+  .header__nav { display: none; margin-inline: auto; }
+  .header__nav ul { display: flex; gap: clamp(0.75rem, 1.6vw, 1.75rem); list-style: none; }
+  .header__nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-15); text-decoration: none; color: var(--color-text); background: linear-gradient(var(--color-primary), var(--color-primary)) 0 85% / 0 1px no-repeat; transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast); }
+  .header__nav a:hover { color: var(--color-primary); background-size: 100% 1px; }
+  .header__act { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  .header__phone { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); min-width: var(--tap); min-height: var(--tap); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  .header__phone:hover { color: var(--color-primary); }
+  .header__phone-num { display: none; }
+  .header__cta { display: none; }
+  .header__burger { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 1px solid var(--color-border-strong); border-radius: var(--radius); background: transparent; cursor: pointer; }
+  .header__burger:hover { border-color: var(--color-text); }
+  .header__burger :global(.ic-close), .header__burger[aria-expanded="true"] :global(.ic-open) { display: none; }
+  .header__burger[aria-expanded="true"] :global(.ic-close) { display: block; }
+  /* progress line under the header: scaleX by scroll (scroll-timeline); without support there is no line */
+  .header__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: var(--line); background: var(--color-accent); transform: scaleX(0); transform-origin: left; display: none; }
+  @supports (animation-timeline: scroll()) {
+    .header__progress { display: block; animation: progress linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes progress { to { transform: scaleX(1); } }
+
+  .mnav { position: fixed; inset: var(--header-h) 0 0; overflow-y: auto; background: var(--color-surface); padding: var(--s-3) var(--space) var(--s-5); }
+  .mnav[hidden] { display: none; }
+  .mnav__list { list-style: none; border-top: 1px solid var(--color-border); }
+  .mnav__list a { display: flex; align-items: center; min-height: 3.5rem; border-bottom: 1px solid var(--color-border); font-family: var(--font-display); font-size: var(--fs-26); font-variation-settings: "SHRP" var(--shrp); text-decoration: none; }
+  .mnav__contacts { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  .mnav__phone { font-family: var(--font-display); font-size: var(--fs-26); font-variant-numeric: lining-nums; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .mnav__hours { color: var(--color-muted); margin-top: calc(-1 * var(--s-2)); }
+  .mnav__msg { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+  .mnav__msg :global(.icon) { width: 1.25rem; height: 1.25rem; }
+  .mnav__msg a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); color: var(--color-primary); }
+
+  @media (min-width: 48em) {
+    .header__phone-num { display: inline; }
+    .header__cta { display: inline-flex; }
+  }
+  @media (min-width: 75em) {
+    .header { --header-h: var(--header-full); }
+    .header__nav { display: block; }
+    .header__cta { display: inline-flex; }
+    .header__burger, .mnav { display: none; }
+    .header__logo { width: 8.75rem; }
+    .header.is-compact { --header-h: 64px; }
+    .header.is-compact .header__logo { transform: scale(0.86); }
+  }
+  @media (min-width: 75em) and (max-width: 84.99em) {
+    :global(.header__phone-ic) { display: none; }
+    .header__nav ul { gap: 1rem; }
+  }
+  @media (max-width: 74.99em) {
+    .header { --header-h: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header__progress { display: none !important; }
+  }
+</style>

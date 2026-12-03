@@ -1,0 +1,50 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { PHONE_MAIN, EMAIL, HOURS, ADDRESS_FULL, SOCIALS } from "../data/site";
+const pages = ["Усі вілли", "Інтерактивний генплан", "Інфраструктура", "Riviera Botanica", "Хід будівництва", "Новини та акції", "Медіа", "Про містечко", "Контакти", "Політика конфіденційності"];
+---
+<footer class="ft" data-rec="R-003">
+  <div class="container ft__grid">
+    <div class="ft__col">
+      <h2 class="ft__h">Відділ продажу</h2>
+      <a class="ft__phone num" href={PHONE_MAIN.href}>{PHONE_MAIN.text}</a>
+      <p class="muted">{HOURS}</p>
+      <a href={EMAIL.href}>{EMAIL.text}</a>
+      <p class="muted">{ADDRESS_FULL}</p>
+    </div>
+    <nav class="ft__col" aria-label="Розділи сайту">
+      <h2 class="ft__h">Сторінки</h2>
+      <ul class="ft__pages">{pages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="ft__col">
+      <h2 class="ft__h">Соцмережі</h2>
+      <ul class="ft__soc" data-rec="SM-R101">{SOCIALS.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}</ul>
+      <a class="ft__logo" href="#top" aria-label="Riviera Village — на початок сторінки"><Logo /></a>
+    </div>
+  </div>
+  <div class="container ft__line">
+    <span>Київ</span><span class="ft__rule" aria-hidden="true"></span><span class="num">20 км</span><span class="ft__rule" aria-hidden="true"></span><span>Лебедівка</span>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--color-surface); padding-block: var(--s-5) var(--s-4); }
+  .ft__grid { display: grid; gap: var(--s-4); }
+  .ft__col { display: grid; gap: var(--s-1); align-content: start; }
+  .ft__h { font-family: var(--font-body); font-size: var(--fs-15); font-weight: 500; color: var(--color-muted); letter-spacing: 0; margin-bottom: var(--s-1); }
+  .ft a { color: var(--color-text); text-underline-offset: 0.2em; min-height: var(--tap); display: inline-flex; align-items: center; width: fit-content; }
+  .ft a:hover { color: var(--color-primary); }
+  .ft__phone { font-size: var(--fs-26); text-decoration: none; }
+  .ft__pages { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); }
+  .ft__soc { list-style: none; display: grid; }
+  .ft__logo { width: 8.5rem; margin-top: var(--s-3); }
+  .ft__line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2); margin-top: var(--s-5); font-size: var(--fs-14); color: var(--color-muted); }
+  .ft__rule { height: var(--line); background: var(--color-accent); }
+  @media (min-width: 64em) {
+    .ft__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); column-gap: var(--gutter); }
+  }
+  @media (max-width: 63.99em) {
+    .ft { padding-bottom: calc(var(--s-4) + var(--bar-h)); }
+  }
+</style>

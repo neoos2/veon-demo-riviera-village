@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { PHONE_MAIN } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — Riviera Village" description="Такої сторінки немає. Поверніться на головну Riviera Village.">
+  <section class="nf container">
+    <h1>Сторінку не знайдено</h1>
+    <p class="lead">Такої сторінки немає або вона ще в розробці.</p>
+    <p><a class="btn btn--primary" href="./">На головну</a></p>
+    <p>Відділ продажу: <a href={PHONE_MAIN.href}>{PHONE_MAIN.text}</a></p>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: var(--s-3); justify-items: start; padding-block: var(--s-6); }
+</style>
